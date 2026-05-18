@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Engineering Analytics Workspace{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block content %}
+<div class="flex-1 grid grid-cols-1 lg:grid-cols-3 overflow-hidden">
+
+    <div class="bg-gray-850 flex flex-col h-full border-r border-gray-800">
+        <div class="p-4 bg-gray-800 border-b border-gray-700">
+            <h2 class="font-semibold text-lg text-blue-400">Supervisor Router Copilot</h2>
+            <p class="text-xs text-gray-400">Ask queries regarding wafer sort or packaging analytics.</p>
+        </div>
+
+        <div id="chat-box" class="flex-1 p-4 overflow-y-auto space-y-4 text-sm">
+            <div class="bg-gray-800 border border-gray-700 rounded-lg p-3 max-w-[85%] text-gray-300">
+                Hello! I am connected to your local vector databases. If you need a visualization, simply ask me to "show the wafer map" or "plot the telemetry distributions".
+            </div>
+        </div>
+
+        <div class="p-4 bg-gray-800 border-t border-gray-700">
+            <div class="flex space-x-2">
+                <input type="text" id="user-input"
+                       class="flex-1 bg-gray-900 border border-gray-700 rounded px-3 py-2 text-sm text-gray-100 focus:outline-none focus:border-blue-500"
+                       placeholder="Ask about total power, or type 'draw wafer map'..."
+                       onkeypress="if(event.key === 'Enter') sendChatMessage()">
+                <button onclick="sendChatMessage()"
+                        class="bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm px-4 py-2 rounded transition-colors duration-150">
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lg:col-span-2 p-6 overflow-y-auto space-y-6 bg-gray-900 flex flex-col">
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-100">On-Demand Telemetry Analytics</h1>
+            <span class="text-xs text-gray-400" id="render-status">Status: Waiting for Agent request</span>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 w-full">
+            <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 min-h-[340px] w-full flex flex-col items-center justify-center relative">
+                <div id="wafer-map-container" class="w-full h-full flex items-center justify-center text-gray-500 text-sm">
+                    [ Wafer Map Inactive - Request via Copilot to render ]
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 min-h-[340px] w-full flex flex-col items-center justify-center relative">
+                <div id="packaged-plot-container" class="w-full h-full flex items-center justify-center text-gray-500 text-sm">
+                    [ Telemetry Distribution Inactive - Request via Copilot to render ]
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="bokeh-script-sandbox"></div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
